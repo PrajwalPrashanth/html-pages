@@ -62,15 +62,19 @@
     render();
   }
 
-  // Mask a square from the portrait frame so the moving thumbnail stays circular.
+  // Match the opening mask to the phone screen or the round feed thumbnail.
   function animateReel(reverse) {
     if (!opener.matches('.mini') || reduced.matches) return;
     const media = exhibit.firstChild;
-    const origin = opener.querySelector('img').getBoundingClientRect();
+    const thumb = opener.querySelector('img');
+    const phone = opener.classList.contains('phone');
+    const origin = thumb.getBoundingClientRect();
     const frame = media.getBoundingClientRect();
     const x = origin.left + origin.width / 2 - frame.left - frame.width / 2;
     const y = origin.top + origin.height / 2 - frame.top - frame.height / 2;
-    const inset = (frame.height - frame.width) / 2;
+    const inset = phone ? 0 : (frame.height - frame.width) / 2;
+    const scale = (phone ? thumb.offsetWidth : origin.width) / frame.width;
+    const radius = phone ? frame.width * .1 : frame.width / 2;
     const timing = {
       duration: reverse ? 270 : 420, direction: reverse ? 'reverse' : 'normal',
       easing: 'cubic-bezier(.22,.78,.25,1)', fill: 'both'
@@ -79,8 +83,8 @@
       element.animate([{ opacity: 0, offset: .5 }, { opacity: 1 }], timing);
     }
     return media.animate([
-      { transform: `translate(${x}px, ${y}px) scale(${origin.width / frame.width})`,
-        clipPath: `inset(${inset}px 0 round ${frame.width / 2}px)` },
+      { transform: `translate(${x}px, ${y}px) rotate(${phone ? -9 : 0}deg) scale(${scale})`,
+        clipPath: `inset(${inset}px 0 round ${radius}px)` },
       { transform: 'none', clipPath: 'inset(0px 0 round 9px)' }
     ], timing);
   }

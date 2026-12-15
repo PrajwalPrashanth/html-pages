@@ -8,9 +8,9 @@
 <link rel="icon" href="ink/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/dmserifdisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="diary.css">
+<link rel="stylesheet" href="diary.css?v=impact2">
 
-<link rel="stylesheet" href="numbers.css"><script src="diary.js" defer></script><script src="viewer.js" defer></script><script src="numbers.js" defer></script></head>
+<link rel="stylesheet" href="numbers.css"><script src="diary.js?v=impact2" defer></script><script src="viewer.js?v=impact2" defer></script><script src="numbers.js" defer></script></head>
 <body class="home" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
@@ -125,26 +125,67 @@
 
 </section>
 <section id="results" data-mood="excited" class="chapter">
+ <span class="story-anchor" id="kanak" aria-hidden="true"></span>
+ <span class="story-anchor" id="ramada" aria-hidden="true"></span>
+ <span class="story-anchor" id="madhuri" aria-hidden="true"></span>
  <div class="chapter-title"><p class="hand">chapter one</p><h2>After I hit <em>publish.</em></h2></div>
  <div class="story-panel paper">
   <i class="tape"></i>
-  <div class="story-nav" aria-label="Project results">
+  <div class="story-nav" role="group" aria-label="Project results">
    <button aria-pressed="true" aria-controls="views"><strong>600 <i>→</i> 100K</strong><span>Instagram followers</span><small>Dr. Kanak Tiwari</small></button>
    <button aria-pressed="false" aria-controls="weddings"><strong>68</strong><span>wedding enquiries</span><small>Ramada Encore</small></button>
    <button aria-pressed="false" aria-controls="conversations"><strong>267</strong><span>LinkedIn reactions</span><small>Madhuri Rao</small></button>
   </div>
   <div class="stories" aria-live="polite">
    <article id="views" data-mood="excited">
-    <div class="scene"><img src="drawings/social.svg" alt="" width="400" height="260"><button class="mini" data-video="a/kanak_reel.mp4" aria-label="Play Dr. Kanak’s reel preview"><img src="a/kanak_7.jpg" alt="Dr. Kanak Tiwari"><span>▶</span></button></div>
-    <div class="story-text"><p class="hand">Dr. Kanak Tiwari</p><h3>How would a patient say it?</h3><p>We grew her account by writing the way patients talk. I scripted reels in everyday Hinglish. One drew <b>7.08M views</b> and <b>615K likes.</b></p><a class="penlink" href="personal-branding.html#kanak">See the reel &amp; results <svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></a></div>
+    <div class="reel-sketch">
+     <img class="doodles" src="drawings/social.svg" alt="" width="400" height="260">
+     <button class="mini phone" data-video="a/kanak_reel.mp4" aria-label="Play Dr. Kanak’s reel preview">
+      <img src="a/kanak_7.jpg" width="480" height="853" alt="Dr. Kanak Tiwari · Instagram reel, 7 July">
+      <span class="play" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="reel-story">
+     <p class="hand">Dr. Kanak Tiwari</p>
+     <h3>How would a patient say it?</h3>
+     <p>I scripted this reel in the everyday Hinglish her patients use.</p>
+     <div class="reel-stats"><span><b>7.08M</b> views</span><span><svg class="ico heart " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 27C1 19-1 10 5 6q5-4 10 3C20 0 29 5 28 12Q27 19 15 27Z" fill="#ef5587"/></svg> <b>615K</b> likes</span></div>
+     <a class="penlink" href="personal-branding.html#kanak">See how the account grew <svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></a>
+    </div>
    </article>
    <article aria-hidden="true" inert id="weddings" data-mood="celebrating">
-    <div class="scene"><img src="drawings/wedding.svg" loading="lazy" alt="" width="400" height="260"><button class="mini" data-video="a/rm_v1.mp4" aria-label="Play a wedding reel from Ramada’s feed"><img src="a/rm_v1_p.jpg" alt="Ramada wedding"><span>▶</span></button></div>
-    <div class="story-text"><p class="hand">Ramada Encore, Indore</p><h3>Is the date still free?</h3><p>I ran Meta lead ads for wedding season. In December and January, about <b>₹4,800</b> brought in <b>68 enquiries</b> at ₹70.58 each.</p><a class="penlink" href="case-studies.html#cs-ramada">Read the ad report <svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></a></div>
+    <div class="ticket">
+     <div class="invite">
+      <img class="mandap" src="drawings/wedding.svg" loading="lazy" alt="" width="400" height="260">
+      <p class="hand">Ramada Encore, Indore</p>
+      <h3>Is the date still free?</h3>
+      <p>I ran Meta lead ads for wedding season.</p>
+      <button class="mini feed" data-video="a/rm_v1.mp4" aria-label="Play a wedding reel from Ramada’s feed"><img src="a/rm_v1_p.jpg" width="360" height="640" alt="Ramada Encore · A reel from the hotel’s feed"><span class="play" aria-hidden="true"></span>From the hotel’s feed</button>
+     </div>
+     <div class="receipt">
+      <p class="ledger-title"><span>Meta ads</span><span>Dec–Jan</span></p>
+      <dl>
+       <div><dt>Ad spend</dt><dd>≈ ₹4,800</dd></div>
+       <div><dt>Wedding enquiries</dt><dd>68</dd></div>
+       <div class="unit-cost"><dt>Per enquiry</dt><dd>₹70.58<svg aria-hidden="true" viewBox="0 0 150 62" preserveAspectRatio="none"><path pathLength="1" d="M119 5C83 0 8 5 4 31S70 64 117 54C155 46 164 8 105 4Q88 2 72 5"/></svg></dd></div>
+      </dl>
+      <a class="penlink" href="case-studies.html#cs-ramada">Read the ad report <svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></a>
+     </div>
+    </div>
    </article>
    <article aria-hidden="true" inert id="conversations" data-mood="thoughtful">
-    <div class="scene"><img src="drawings/chair.svg" loading="lazy" alt="" width="400" height="260"><a class="mini" href="personal-branding.html#madhuri" aria-label="Read Madhuri’s LinkedIn post"><img loading="lazy" src="a/li1.jpg" alt="Madhuri Rao, Spero Furniture"><span>↗</span></a></div>
-    <div class="story-text"><p class="hand">Madhuri Rao · Spero Furniture</p><h3>It looked smaller on Pinterest.</h3><p>I wrote about a chair that works in a photo and crowds a real room. The post drew <b>23 comments.</b> At India Design ID, Madhuri met a reader who’d travelled to see her.</p><a class="penlink" href="personal-branding.html#madhuri">Read the post <svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></a></div>
+    <div class="clipping">
+     <p class="hand">Writing in Madhuri’s voice</p>
+     <blockquote>“Almost every client walks in with <em>Pinterest boards.</em> And I get it.”</blockquote>
+     <p class="discussion"><b>267 reactions</b> <span>·</span> <b>23 comments</b></p>
+     <a class="penlink" href="personal-branding.html#madhuri">Read the LinkedIn post <svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></a>
+    </div>
+    <a class="print" href="personal-branding.html#madhuri" aria-label="Explore Madhuri Rao’s work with Amita">
+     <i class="tape"></i>
+     <img class="bench" loading="lazy" src="a/li1.jpg" width="800" height="534" alt="Madhuri Rao seated on a Spero bench">
+     <span class="hand">Madhuri Rao · Spero Furniture</span>
+     <img class="chair" src="drawings/chair.svg" loading="lazy" alt="" width="400" height="260">
+    </a>
    </article>
   </div>
   <div class="turn"><button class="round prev" aria-label="Previous result"><svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></button><span class="hand">1 / 3</span><button class="round next" aria-label="Next result"><svg class="ico arrow " aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h21m-9-9 9 9-9 9"/></svg></button></div>

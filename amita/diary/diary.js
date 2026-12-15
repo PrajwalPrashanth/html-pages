@@ -94,6 +94,8 @@
       art.style.setProperty('--dx',0); art.style.setProperty('--dy',0);
     });
     const panel = one('.story-panel');
+    // Share a result at the chapter heading so the three controls stay in view.
+    const storyLinks = all('#results .story-anchor').map(anchor => '#' + anchor.id);
     function change(i,keyboard=false) {
       selected=(i+tabs.length)%tabs.length;
       tabs.forEach((tab,j) => {
@@ -103,11 +105,23 @@
       });
       if (keyboard) tabs[selected].focus({preventScroll:true});
       one('.turn span').textContent = (selected+1) + ' / ' + tabs.length;
+      if (location.hash !== storyLinks[selected]) {
+        const inChapter = location.hash === '#results' || storyLinks.includes(location.hash);
+        if (inChapter) history.replaceState(history.state, '', storyLinks[selected]);
+        else history.pushState(null, '', storyLinks[selected]);
+      }
       schedule();
     }
+    function followStoryLink() {
+      const index = storyLinks.indexOf(location.hash);
+      if (index >= 0) change(index);
+    }
+    followStoryLink();
+    window.addEventListener('hashchange',followStoryLink);
     tabs.forEach((tab,i) => {
       tab.addEventListener('click',() => change(i));
       tab.addEventListener('keydown',e => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
         if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
           e.preventDefault();change(i + (e.key==='ArrowRight'?1:-1),true);
         }
