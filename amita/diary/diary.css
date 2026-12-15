@@ -172,10 +172,10 @@ h1 span{letter-spacing:-.036em}
 #views{grid-template-columns:44% 1fr}
 .reel-sketch{position:relative;justify-self:center;width:100%;max-width:440px}
 .reel-sketch .doodles{width:100%}
-.phone{position:absolute;left:16.05%;top:12.55%;width:26.75%;height:68%;transform:rotate(-9deg);border-radius:12% / 7%}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit;border:2px solid var(--ink)}
-.phone:after{content:"";position:absolute;top:0;left:29%;width:42%;height:6%;background:var(--ink);border-radius:0 0 9px 9px}
-.phone .play{width:44%;left:28%;top:43%;background:#ffebf1}
+.mini.phone{position:absolute;left:16.05%;top:12.55%;width:26.75%;height:68%;transform:rotate(-9deg);border-radius:12% / 7%}
+.mini.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:inherit;border:2px solid var(--ink)}
+.mini.phone:after{content:"";position:absolute;top:0;left:29%;width:42%;height:6%;background:var(--ink);border-radius:0 0 9px 9px}
+.mini.phone .play{width:44%;left:28%;top:43%;background:#ffebf1}
 .reel-story>p:not(.hand){max-width:39ch;margin:.72em 0}
 .reel-stats{display:flex;align-items:center;gap:1.25em;margin:0 0 .8em;font-weight:800}
 .reel-stats b{font:400 clamp(27px,2.9vw,43px)/1.16 var(--type);letter-spacing:-.03em;vertical-align:-.07em}
@@ -421,7 +421,7 @@ html:has(dialog[open]){overflow:hidden}
  .stories article{font-size:16px;line-height:1.38;gap:8px}
  #views,#conversations{grid-template-columns:1fr}
  .reel-sketch{width:min(84%,300px)}
- .phone .play,.phone img{border-width:1.5px}
+ .mini.phone .play,.mini.phone img{border-width:1.5px}
  .reel-story,.clipping{padding:0 3%}
  .reel-story h3{font-size:clamp(27px,6.5vw,36px)}
  .stories .hand{margin-bottom:.18em;font-size:22px}
