@@ -1,0 +1,73 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" fill="none" stroke="#30201d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>Hearts rise from a doctor’s reel and a little chart climbs alongside it.</title>
+  <style>
+    :target *{animation:none!important}
+    @media (prefers-reduced-motion:no-preference){
+      .play{animation:pulse 5.2s ease-in-out -3.33s infinite;transform-origin:117px 112px}
+      .heart{animation:hearts 5.2s ease-out -3.33s infinite;transform-origin:center;transform-box:fill-box}
+      .mid{animation-delay:-2.94s}
+      .high{animation-delay:-2.55s}
+      .bubble{animation:reply 5.2s ease-in-out -3.33s infinite;transform-origin:191px 144px}
+      .bar{animation:grow 5.2s cubic-bezier(.26,.92,.34,1.1) -3.33s infinite;transform-origin:0 216px}
+      .two{animation-delay:-3.17s}
+      .three{animation-delay:-3.01s}
+      .four{animation-delay:-2.85s}
+      .arc{animation:draw 5.2s ease-in-out -3.33s infinite}
+      .head{animation:point 5.2s ease-in-out -3.33s infinite;transform-origin:356px 83px}
+      .seek{animation:seek 5.2s linear -3.33s infinite}
+    }
+    @keyframes pulse{0%,13%,23%,100%{transform:none}6%{transform:scale(.85)}17%{transform:scale(1.08)}}
+    @keyframes hearts{0%,5%{transform:translate(-20px,40px) rotate(-32deg) scale(.35);opacity:0}22%{opacity:1;transform:translateY(3px) rotate(8deg) scale(1.08)}38%,57%{transform:none}78%{opacity:1;transform:translate(4px,-5px) rotate(-7deg)}95%,100%{opacity:0;transform:translate(-1px,-14px) rotate(16deg) scale(.67)}}
+    @keyframes reply{0%,11%{transform:scale(.86) rotate(6deg)}24%{transform:scale(1.08) rotate(-4deg)}32%,86%{transform:none}100%{transform:scale(.86) rotate(6deg)}}
+    @keyframes grow{0%,18%,100%{transform:scaleY(.34)}43%,79%{transform:none}}
+    @keyframes draw{0%,21%,100%{stroke-dashoffset:1}51%,85%{stroke-dashoffset:0}}
+    @keyframes point{0%,42%,100%{transform:scale(.01)}53%{transform:scale(1.16)}58%,87%{transform:none}}
+    @keyframes seek{0%{transform:translateX(-48px)}92%,100%{transform:translateX(18px)}}
+  </style>
+  <defs>
+    <path id="love" d="M0 19C-6 14-25 2-19-11C-15-19-4-17 0-8C4-21 20-19 20-7C20 4 7 15 0 19Z"/>
+    <path id="spark" d="M0-12Q1-2 9 0Q1 1 0 12Q-1 2-9 0Q-1-2 0-12Z" fill="#ffde85" stroke-width="1.9"/>
+    <mask id="reveal"><path class="arc" pathLength="1" stroke-dasharray="1" d="M228 162C259 109 299 180 355 82" stroke="#fff" stroke-width="8"/></mask>
+  </defs>
+  <path stroke="none" fill="#744439" opacity=".13" d="M47 232Q64 222 150 222Q213 221 216 229Q190 240 91 238Q50 237 47 232ZM221 221Q233 214 316 214Q380 211 376 220Q368 226 281 226Q224 226 221 221Z"/>
+  <g transform="rotate(-9 121 129)">
+    <rect x="62" y="25" width="125" height="205" rx="21" fill="#f6aa8c"/>
+    <rect x="57" y="21" width="125" height="205" rx="21" fill="#fffaf0"/>
+    <rect x="66" y="31" width="107" height="177" rx="13" fill="#c1e2f1" stroke-width="2"/>
+    <path d="M96 31H143Q142 43 135 43H104Q96 43 96 31Z" fill="#30201d"/>
+    <path d="M112 36H126" stroke="#fffaf0" stroke-width="2"/>
+    <path d="M103 217H136" stroke-width="3.5"/>
+    <!-- The tubing curls round the reel control. -->
+    <path d="M117 143C112 193 173 188 156 149" stroke-width="7"/>
+    <path d="M117 143C112 193 173 188 156 149" stroke="#ed729a" stroke-width="2.8"/>
+    <path d="M95 70C79 67 72 123 89 139Q113 163 141 137C157 120 158 65 141 70" stroke-width="7"/>
+    <path d="M95 70C79 67 72 123 89 139Q113 163 141 137C157 120 158 65 141 70" stroke="#fffaf0" stroke-width="2.8"/>
+    <path d="M98 69L99 74M138 69L136 74" stroke-width="9"/>
+    <circle cx="155" cy="145" r="10" fill="#fffaf0"/>
+    <circle cx="155" cy="145" r="4.5" fill="#d0bdf1" stroke-width="1.7"/>
+    <g class="play">
+      <circle cx="117" cy="112" r="27" fill="#ed6291"/>
+      <path d="M110 100Q110 97 113 99L131 110Q134 112 130 114L113 125Q110 127 110 123Z" fill="#fffaf0"/>
+    </g>
+    <path d="M81 191H158" stroke-width="3"/>
+    <circle class="seek" cx="134" cy="191" r="5" fill="#fffaf0" stroke-width="2"/>
+  </g>
+  <g class="bubble">
+    <path d="M193 135C159 128 168 83 210 83C250 83 263 124 209 136L189 149Z" fill="#fffaf0"/>
+    <path d="M193 112L194 112M207 110H208M221 108H222" stroke-width="6"/>
+  </g>
+  <g transform="translate(228 51) rotate(-15) scale(.88)"><use class="heart" href="#love" fill="#f6aa8c"/></g>
+  <g transform="translate(279 86) rotate(13) scale(1.22)"><use class="heart mid" href="#love" fill="#ed6291"/></g>
+  <g transform="translate(308 36) rotate(9) scale(.7)"><use class="heart high" href="#love" stroke-width="3.3" fill="#f897b5"/></g>
+  <use href="#spark" x="34" y="95"/>
+  <use href="#spark" x="338" y="54"/>
+  <g fill="#d0bdf1">
+    <rect class="bar" x="233" y="188" width="24" height="28" rx="3"/>
+    <rect class="bar two" x="265" y="171" width="24" height="45" rx="3" fill="#c1e2f1"/>
+    <rect class="bar three" x="297" y="159" width="24" height="57" rx="3"/>
+    <rect class="bar four" x="329" y="130" width="24" height="86" rx="3" fill="#f6aa8c"/>
+  </g>
+  <path d="M222 216Q288 218 364 215"/>
+  <path mask="url(#reveal)" stroke-dasharray="1 7" stroke-width="3" d="M228 162C259 109 299 180 355 82"/>
+  <path class="head" d="M335 90Q343 89 356 80Q358 98 356 103" stroke-width="3"/>
+</svg>

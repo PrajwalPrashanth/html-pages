@@ -1,0 +1,96 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" fill="none" stroke="#30201d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>A pencil sketch becomes a lavender lounge chair, then earns a heart and a reply.</title>
+  <style>
+    :target *{animation:none!important}
+    .sketch,.guide{opacity:0}
+    @media (prefers-reduced-motion:no-preference){
+      .guide{animation:guide 7s ease-in-out -4.4s infinite}
+      .sketch{animation:sketch 7s ease-in-out -4.4s infinite}
+      .wood,.back,.seat,.pillow,.arms{animation:build 7s ease-in-out -4.4s infinite}
+      .back{animation-delay:-4.27s}
+      .seat{animation-delay:-4.11s}
+      .arms{animation-delay:-3.98s}
+      .pillow{animation-delay:-3.82s}
+      .pencil{animation:scribe 7s ease-in-out -4.4s infinite;transform-origin:22px 205px}
+      .heart,.reply,.spark{animation:pop 7s ease-in-out -4.4s infinite;transform-box:fill-box;transform-origin:center}
+      .reply{animation-delay:-4.01s}
+      .spark{animation-delay:-3.71s}
+    }
+    @keyframes guide{0%,32%,94%,100%{opacity:.29}46%,84%{opacity:0}}
+    @keyframes sketch{0%{opacity:1;stroke-dashoffset:1}22%,31%{opacity:.6;stroke-dashoffset:0}46%,90%{opacity:0;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:1}}
+    @keyframes build{0%,22%{opacity:0;transform:translateY(-9px)}30%{opacity:1;transform:translateY(2px)}35%,85%{opacity:1;transform:none}92%,100%{opacity:0;transform:none}}
+    @keyframes scribe{
+      0%{transform:translate(75px,-27px) rotate(-8deg)}
+      5%{transform:translate(61px,-85px) rotate(8deg)}
+      10%{transform:translate(72px,-137px) rotate(33deg)}
+      14%{transform:translate(114px,-157px) rotate(40deg)}
+      20%{transform:translate(77px,-82px) rotate(-6deg)}
+      26%{transform:translate(75px,-39px) rotate(10deg)}
+      38%,89%{transform:none}
+      100%{transform:translate(75px,-27px) rotate(-8deg)}
+    }
+    @keyframes pop{0%,38%{opacity:0;transform:scale(.4) rotate(-18deg)}45%{opacity:1;transform:scale(1.12) rotate(6deg)}51%,78%{opacity:1;transform:none}89%,100%{opacity:0;transform:translateY(-9px) scale(.78)}}
+  </style>
+  <defs>
+    <path id="spark" d="M0-12Q1-2 9 0Q1 1 0 12Q-1 2-9 0Q-1-2 0-12Z" fill="#ffde85" stroke-width="1.9"/>
+    <path id="heart" d="M0 20C-9 14-27 3-21-11Q-14-25 0-10C5-22 22-19 22-7C22 5 8 16 0 20Z"/>
+  </defs>
+  <path fill="#744439" opacity=".13" stroke="none" d="M70 227Q100 217 166 219Q277 209 293 220Q288 233 187 235Q78 239 70 227Z"/>
+  <use href="#draft" class="guide"/>
+  <g class="sketch" stroke-dasharray="1">
+    <g id="draft" stroke-width="1.8" stroke="#695053">
+      <path pathLength="1" d="M94 178L80 75Q77 44 116 38L183 27Q225 24 230 65L242 135L270 145Q290 154 273 176L160 199Z"/>
+      <path pathLength="1" d="M99 180Q63 49 115 39L188 29Q213 22 224 44L242 137M242 134L114 151L153 177L280 157"/>
+      <path pathLength="1" d="M97 179L159 198L148 234L138 232L139 189M112 185L101 220H92L95 172M248 181L267 222H277L266 173M149 194L287 173"/>
+      <path pathLength="1" d="M89 115Q143 93 160 148L154 192M210 101Q271 77 273 143M74 126L236 102M63 185L280 150M96 70L231 49"/>
+      <path pathLength="1" d="M120 85L132 69M122 92L139 67M199 148L209 135M205 149L219 134M213 149L224 135"/>
+    </g>
+  </g>
+  <g class="wood" fill="#f6aa8c">
+    <path d="M101 166L92 217Q96 220 102 217L122 168ZM188 158L202 207H211L205 155ZM247 167L270 221Q274 223 280 220L266 160Z"/>
+    <path d="M210 98Q263 76 271 111L278 155L266 157L259 119Q258 106 247 108L217 116Z"/>
+    <path d="M95 154L267 138L283 158L280 177Q241 184 160 199L99 180Z"/>
+    <path d="M153 183L152 195M171 190L216 182M242 177L266 173" stroke-width="1.6"/>
+  </g>
+  <g class="back">
+    <path fill="#b39cda" d="M98 165L78 77Q69 41 109 36L182 27Q211 23 217 48L237 134L123 168Z"/>
+    <path fill="#d0bdf1" d="M120 163L100 76Q92 42 122 36L191 26Q221 23 226 51L244 136Z"/>
+    <path d="M109 76Q104 50 126 46L189 36" stroke-width="3" stroke="#fffaf0"/>
+    <path d="M135 79L149 93M136 94L148 78M185 72L199 86M185 87L198 71" stroke-width="1.7" stroke="#79608b"/>
+    <g fill="#ac8fcf" stroke-width="1.9">
+      <circle cx="142" cy="86" r="4.6"/>
+      <circle cx="192" cy="79" r="4.6"/>
+    </g>
+  </g>
+  <g class="seat">
+    <path fill="#d0bdf1" d="M112 146Q114 136 131 134L227 120Q240 117 253 125L277 139Q295 152 279 167Q267 174 174 187Q154 191 143 183L118 167Q105 159 112 146Z"/>
+    <path fill="#bba2e4" d="M151 185Q143 160 168 156L269 139Q283 139 285 151Q291 168 266 171L174 187Q158 190 151 185Z"/>
+    <path d="M168 163L239 151" stroke="#fffaf0" stroke-width="2.8"/>
+  </g>
+  <g class="arms" fill="#f6aa8c">
+    <path d="M85 109C106 98 153 108 161 136Q168 151 151 230Q149 235 139 232L143 153Q144 136 126 132L88 127Q76 125 85 109Z"/>
+    <path d="M85 109Q139 110 150 132Q160 142 149 190M91 119L113 122" stroke-width="1.6"/>
+  </g>
+  <g class="pillow" transform="rotate(-14 197 125)">
+    <path fill="#f6aa8c" d="M166 94Q196 100 227 95Q232 94 229 101Q225 117 231 140Q235 148 227 146Q201 142 172 146Q164 148 166 140Q171 122 163 99Q161 93 166 94Z"/>
+    <path d="M168 100L173 105M225 100L220 106M226 140L221 135M170 141L176 135" stroke-width="1.8"/>
+    <path fill="#fffaf0" stroke-width="1.8" d="M197 104Q200 115 213 120Q202 123 197 136Q193 123 182 120Q193 117 197 104Z"/>
+  </g>
+  <g transform="translate(281 53) rotate(13) scale(1.24)"><use href="#heart" class="heart" fill="#ed6291"/></g>
+  <g class="reply">
+    <path fill="#fffaf0" d="M313 134C281 115 303 84 340 88C383 93 380 142 327 138L306 149Z"/>
+    <path d="M321 113L322 113M335 114H336M349 115H350" stroke-width="6"/>
+  </g>
+  <use href="#spark" x="343" y="57" class="spark"/>
+  <use href="#spark" x="50" y="81" class="spark"/>
+  <g class="pencil">
+    <g transform="translate(19 209) rotate(-60)">
+      <path fill="#fcf2db" d="M0 0L21-9H93Q103-9 103 0Q103 9 93 9H21Z"/>
+      <path fill="#ffde85" d="M21-9H83V9H21L25 3L21-3Z"/>
+      <path d="M25 3H79" stroke-width="1.8"/>
+      <path fill="#ed799d" d="M82-9H95Q103-9 103 0Q103 9 95 9H82Z"/>
+      <path fill="#c1e2f1" d="M75-10H86V10H75Z"/>
+      <path fill="#30201d" d="M0 0L8 3V-3Z"/>
+    </g>
+  </g>
+</svg>

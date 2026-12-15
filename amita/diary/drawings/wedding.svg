@@ -1,0 +1,101 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" fill="none" stroke="#30201d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>A wedding enquiry flies from a flower-covered mandap to a growing bundle of letters.</title>
+  <style>
+    :target *{animation:none!important}
+    @media (prefers-reduced-motion:no-preference){
+      .enquiry{animation:flight 5.8s linear -3.94s infinite;transform-origin:318px 177px}
+      .letters{animation:land 5.8s ease-in-out -3.94s infinite;transform-origin:318px 225px}
+      .path{animation:trail 5.8s ease-in-out -3.94s infinite}
+      .glint{animation:shine 5.8s ease-in-out -3.94s infinite;transform-origin:center;transform-box:fill-box}
+      .late{animation-delay:-4.37s}
+    }
+    @keyframes flight{
+      0%,15%{opacity:0;transform:translate(-80px,-116px) rotate(-38deg) scale(.18)}
+      20%{opacity:1;transform:translate(-57px,-131px) rotate(-18deg) scale(.48)}
+      25%{transform:translate(-23px,-138px) rotate(4deg) scale(.67)}
+      30%{transform:translate(8px,-130px) rotate(26deg) scale(.75)}
+      35%{transform:translate(26px,-111px) rotate(40deg) scale(.85)}
+      40%{transform:translate(30px,-84px) rotate(24deg) scale(.92)}
+      45%{transform:translate(22px,-62px) rotate(4deg)}
+      51%{transform:translate(5px,-39px) rotate(-17deg)}
+      56%{transform:translate(-2px,-17px) rotate(-12deg)}
+      59%{transform:translateY(4px)}
+      62%{transform:translateY(-3px) rotate(-4deg)}
+      66%,91%{opacity:1;transform:none}
+      100%{opacity:0;transform:translateY(6px) scale(.95)}
+    }
+    @keyframes land{0%,56%,66%,100%{transform:none}59%{transform:scale(1.04,.9)}62%{transform:scale(.99,1.03)}}
+    @keyframes trail{0%,13%,100%{opacity:.32;stroke-dashoffset:16}58%,89%{opacity:1;stroke-dashoffset:0}}
+    @keyframes shine{0%,14%,55%,78%,100%{transform:scale(.6)}8%,67%{transform:rotate(24deg) scale(1.19)}}
+  </style>
+  <defs>
+    <path id="spark" d="M0-12Q1-2 9 0Q1 1 0 12Q-1 2-9 0Q-1-2 0-12Z" fill="#ffde85" stroke-width="1.9"/>
+    <g id="bloom" stroke-width="2">
+      <path d="M-10-3C-17-11-6-16-3-11Q3-20 8-10Q20-11 13-1C20 5 12 12 7 9Q4 20-4 11Q-15 15-12 5Q-20 1-10-3Z"/>
+      <circle r="4.5" fill="#ffdf85"/>
+    </g>
+    <g id="curtain">
+      <path fill="#ffda87" d="M50 73H63V203H50Z"/>
+      <path fill="#f6aa8c" d="M39 60Q26 113 48 146Q39 158 29 197Q43 207 57 199Q70 204 86 198Q65 164 61 144Q85 101 75 61Z"/>
+      <path d="M49 88Q44 118 54 139M50 159L44 188M58 167L59 199M62 130Q70 113 69 99" stroke-width="1.8"/>
+      <path d="M45 139L63 136L65 146L47 149Z" fill="#ffde85"/>
+      <path fill="#ffda87" d="M84 71V104M79 112Q78 103 84 103Q90 103 90 112L93 116H76Z"/>
+      <path d="M84 119V120" stroke-width="3.5"/>
+      <path fill="#b5e3bb" d="M67 62Q29 65 24 38Q46 39 53 49Q43 32 54 19Q71 34 67 62Z"/>
+    </g>
+    <g id="note">
+      <rect x="-42" y="-27" width="84" height="54" rx="6"/>
+      <path d="M-39 24L-9-1H8L39 24" stroke-width="2"/>
+      <path d="M-41-23L-5 4Q0 8 5 4L41-23"/>
+    </g>
+  </defs>
+  <path stroke="none" fill="#744439" opacity=".13" d="M16 222Q21 215 113 216Q246 210 258 221Q361 209 380 225Q370 238 228 229Q39 236 16 222Z"/>
+  <path fill="#f6aa8c" d="M33 198H237L250 210L251 222H22V211Z"/>
+  <path fill="#ffdf85" d="M33 198H237L250 210L22 211Z"/>
+  <use href="#curtain"/>
+  <use href="#curtain" transform="translate(271) scale(-1 1)"/>
+  <path fill="#ed799d" d="M40 65Q86 124 136 78Q194 121 231 64L215 50H51Z"/>
+  <path fill="#f6aa8c" d="M38 57Q82 110 136 65Q190 110 233 57L217 48H51Z"/>
+  <path d="M60 66Q88 87 115 67M158 67Q181 86 210 67" stroke-width="1.8"/>
+  <path d="M136 59V82" stroke-width="3.2"/>
+  <path fill="#ffde85" d="M129 88Q128 79 136 79Q144 79 143 88L146 93H126Z"/>
+  <path d="M136 96V97" stroke-width="4"/>
+  <path fill="#b5e3bb" d="M51 56Q61 27 88 40Q118 19 136 45Q158 18 183 40Q211 25 220 58Z"/>
+  <use href="#bloom" x="48" y="58" fill="#ed729a"/>
+  <use href="#bloom" x="69" y="49" fill="#ffdf85"/>
+  <use href="#bloom" x="90" y="54" fill="#fffcf5"/>
+  <use href="#bloom" x="111" y="47" fill="#f6aa8c"/>
+  <use href="#bloom" x="221" y="57" fill="#ed729a"/>
+  <use href="#bloom" x="201" y="47" fill="#ffdf85"/>
+  <use href="#bloom" x="179" y="53" fill="#fffcf5"/>
+  <use href="#bloom" x="158" y="47" fill="#f6aa8c"/>
+  <use href="#bloom" fill="#ed729a" transform="translate(135 49) scale(1.22)"/>
+  <!-- The second pass over the upper crossing threads the two bands together. -->
+  <g stroke-width="11">
+    <circle cx="119" cy="150" r="28"/>
+    <circle cx="119" cy="150" r="28" stroke="#ffd46e" stroke-width="6.4"/>
+    <circle cx="156" cy="150" r="28"/>
+    <circle cx="156" cy="150" r="28" stroke="#ffd46e" stroke-width="6.4"/>
+    <path d="M125 122.65A28 28 0 0 1 146.95 148"/>
+    <path d="M122 122.16A28 28 0 0 1 147 151" stroke="#ffd46e" stroke-width="6.4"/>
+  </g>
+  <path d="M94 139Q99 129 110 125M159 178Q170 176 176 169" stroke="#fffaf0" stroke-width="3"/>
+  <g transform="translate(-7 -1) rotate(20 167 119)">
+    <path fill="#c1e2f1" d="M153 114L159 106H175L181 114L167 127Z"/>
+    <path d="M154 114H180M163 107L160 114L167 126L174 114L171 107" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(112 105)"><use href="#spark" class="glint"/></g>
+  <g transform="translate(187 181)"><use href="#spark" class="glint late"/></g>
+  <path class="path" stroke-width="2.8" stroke-dasharray="1 7" d="M244 63C303 2 386 62 343 115Q322 135 318 156"/>
+  <g transform="translate(277 100)"><use href="#spark" class="glint late"/></g>
+  <g class="letters">
+    <use href="#note" transform="translate(310 200) rotate(-9)" fill="#d0bdf1"/>
+    <use href="#note" transform="translate(324 193) rotate(9)" fill="#fffaf0"/>
+  </g>
+  <g class="enquiry">
+    <g transform="translate(318 177) rotate(-4)">
+      <use href="#note" fill="#fbcbd8"/>
+      <path fill="#ed598d" d="M0 14Q-16 3-10-4Q-5-9 0-2Q6-10 11-4Q17 3 0 14Z"/>
+    </g>
+  </g>
+</svg>

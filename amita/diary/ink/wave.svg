@@ -1,0 +1,75 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="#30201d">
+  <title>Waving hello with a pink pencil</title>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .hello {transform-origin:79px 111px;animation:hello 4.8s ease-in-out infinite}
+      .arm {transform-origin:145px 69px;animation:wave 4.8s ease-in-out infinite}
+      .eyes {transform-origin:79px 69px;animation:blink 4.8s infinite}
+      .glints {transform-origin:79px 68px;animation:glint 4.8s infinite}
+      .star {transform-origin:center;transform-box:fill-box;animation:shine 2.4s ease-in-out infinite}
+      .small {animation-delay:-1s}
+    }
+    @keyframes hello {
+      0%,38%,100% {transform:rotate(0deg)}
+      15% {transform:rotate(-2.5deg) scale(1,1.025)}
+      71% {transform:scale(1.013,.969)}
+    }
+    @keyframes wave {
+      0%,36%,100% {transform:rotate(0)}
+      7%,22% {transform:rotate(-19deg)}
+      14%,29% {transform:rotate(8deg)}
+    }
+    @keyframes blink {0%,49%,53%,100% {transform:scaleY(1)} 51% {transform:scaleY(.12)}}
+    @keyframes glint {0%,50%,100% {transform:translate(0)} 60%,74% {transform:translate(2px,1px)}}
+    @keyframes shine {0%,100% {transform:scale(.68) rotate(-10deg)} 40% {transform:scale(1) rotate(6deg)}}
+    #still:target * {animation:none!important;offset-path:none!important;transform-origin:0 0!important}
+  </style>
+  <g fill="#fff7d1" stroke="#30201d" stroke-width="1.55" stroke-linejoin="round">
+    <path class="star" d="M33 14q1.3 8.1 8.4 9.3-7.7 1.7-9.3 9.1Q31 25 24 23.5q7.1-1.7 9-9.5Z"/>
+    <path class="small star" d="M114 8q1.1 5.4 5.9 6.6-5.4.9-6.4 6.3-1.3-5-6-6.7 5.1-.7 6.5-6.2Z"/>
+  </g>
+  <g transform="translate(-7 8)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m63 109-3.9 23.7M94.3 108.1q1 10 4.8 22.7" fill="none" stroke="#30201d" stroke-width="3.45"/>
+    <path d="M61 133.7c0-5.5-13-3.7-12.5.8.4 3.4 12.7 2.8 12.5-.8Zm35.9-1.3c.7-5.9 12.6-1.9 12.3 1.3-.3 3.8-12.7 2.2-12.3-1.3Z"/>
+    <g class="hello">
+      <path d="M30.5 79q-10.7-1.3-15.1 15" fill="none" stroke="#30201d" stroke-width="3.4"/>
+      <ellipse cx="15.1" cy="94.5" rx="3.6" ry="4" transform="rotate(28 15 94.5)"/>
+      <g transform="rotate(-4 79 70)">
+        <path id="biscuit" fill="#ffce75" stroke="#30201d" stroke-width="3" d="M78 26.8C50 22.8 29.3 37.3 26.4 61c-5.6 34.5 17.9 57.1 53 51.8 31.4 4.8 56-14.2 53.2-46.3C132 39.3 109 21.2 78 26.8Z"/>
+        <path fill="#c06e39" opacity=".22" d="M30 86c11 17.5 28.5 21 49 18.6 28.2 3.6 49.4-11.1 51.7-38.7 3 29.9-20.1 50.4-51.3 45-24.7 3.5-43.2-6.6-49.4-24.9Z"/>
+        <path fill="none" stroke="#fff1bc" stroke-width="3.1" d="M36 50.8Q48.5 28.4 77.8 32M84 31.6l4-.3"/>
+        <path fill="none" stroke="#dc903d" stroke-width="1.7" opacity=".67" d="M44 46.4q27.1-8.3 63.5-.8"/>
+        <path fill="#d98941" d="M48 45.2a1.7 1.5 0 1 0 3.4-.3 1.7 1.5 0 0 0-3.4.3M106 40q-3 .1-2.3 2.4t3.7-.3q1-2-1.4-2.1M38 83a1.4 1.6 0 1 0 2.8 0 1.4 1.6 0 0 0-2.8 0M56 100q-2 .8-.5 2.2t3.1-.7q.4-2.7-2.6-1.5M95 101a1.6 1.4 0 1 0 3.2 0 1.6 1.4 0 0 0-3.2 0M120 80l-1 1.8 2 1 1-2Z"/>
+        <g fill="#ff8f90" opacity=".8">
+          <ellipse cx="52" cy="79.8" rx="9.8" ry="5.2" transform="rotate(-8 52 79.8)"/>
+          <ellipse cx="107.3" cy="79" rx="9.6" ry="5.4" transform="rotate(5 107 79)"/>
+        </g>
+        <path stroke="#da5b5e" stroke-width="1.4" opacity=".72" d="m49.8 78-1.3 3.2m6.4-3.5-1.5 3.2m52.5-3.3-1.2 3m6.4-2.9-1.2 3"/>
+        <g class="eyes">
+          <ellipse cx="63.1" cy="66.7" rx="9.1" ry="9.5"/>
+          <ellipse cx="95.3" cy="66.3" rx="9" ry="9.6"/>
+          <path fill="#915038" d="M57 69q5 5.2 12 0-5.7 9.6-12 0M89.2 68.8q5.8 5.1 12 0-5.7 9.3-12 0"/>
+          <g class="glints" fill="#fffdf2">
+            <circle cx="60.3" cy="63.6" r="3.05"/><circle cx="92.5" cy="63.3" r="3.15"/>
+            <circle cx="66.4" cy="69" r="1.3"/><circle cx="98.8" cy="68.5" r="1.4"/>
+          </g>
+        </g>
+        <path stroke="#30201d" stroke-width="2.3" d="M68.8 82q10.3 2 21.7-.8C86 94.7 75.1 96.4 68.8 82Z"/>
+        <path fill="#ef5587" d="M74.4 87.9q4.3-4.4 10 .1-4.8 5.1-10-.1Z"/>
+      </g>
+      <path fill="none" stroke="#30201d" stroke-width="3.5" d="M127.4 79q9.4 4.1 17.6-10"/>
+      <g class="arm">
+        <g transform="rotate(11 145 69)">
+          <path fill="#ef5587" d="M139.5 83.5V31q.1-3 3.5-3h5q3 0 3 3l-.5 52.3-5.6 15Z"/>
+          <path d="M139.5 83.5V37h4v44.7Zm11-1.3-3.5-.6.3-44.1 3.6-.7Z" fill="#ff9eaf"/>
+          <path fill="#ffe8c3" d="m139.5 83.5 3.8-1.7 3.3 1.4 3.9-1.2-5.6 16.3Z"/>
+          <path d="M142.3 91h5.2l-2.6 7.3Z"/>
+          <path fill="#addae2" stroke="#30201d" stroke-width="1.65" d="M139 36h12.4v7.6l-12.4.3Z"/>
+          <path d="m139.7 40 11.2-.2m-11.4 43.7 3.8-1.7 3.3 1.4 3.9-1.2" fill="none" stroke="#30201d" stroke-width="1.25"/>
+          <path stroke="#30201d" stroke-width="2.3" fill="none" d="M139.5 83.5V31q.1-3 3.5-3h5q3 0 3 3l-.5 52.3-5.6 15Z"/>
+        </g>
+      </g>
+      <ellipse cx="143.8" cy="69.5" rx="5.7" ry="4.1" transform="rotate(12 143.8 69.5)"/>
+    </g>
+  </g>
+</svg>
