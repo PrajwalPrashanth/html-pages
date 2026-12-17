@@ -37,12 +37,13 @@
   })
   if ('IntersectionObserver' in window) {
     const mark = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        one('.ticket').classList.add('marked')
-        mark.disconnect()
+      for (const entry of entries) {
+        if (!entry.isIntersecting || entry.intersectionRatio < .4) continue
+        entry.target.closest('.ticket').classList.add('marked')
+        mark.unobserve(entry.target)
       }
     }, {threshold: .4})
-    mark.observe(one('.total'))
+    for (const total of all('.ticket .total')) mark.observe(total)
   }
 
   const rail = one('.trio'), cards = all('.project')

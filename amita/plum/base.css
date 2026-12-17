@@ -85,6 +85,6 @@ html:has(dialog[open]){overflow:hidden}
  .socials{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
+ :root{scroll-behavior:auto}
  *,*:before,*:after{transition:none!important;animation:none!important}
 }
