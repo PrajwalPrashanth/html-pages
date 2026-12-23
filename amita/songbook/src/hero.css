@@ -1,0 +1,27 @@
+/* Cover: small lettering, a lot of black, a cloud made of her own lines */
+.cover{position:relative;height:100vh;height:100svh;min-height:540px;display:grid;place-items:center;overflow:hidden}
+.stage{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(40% 46% at 100% 58%,rgba(190,30,140,.6),transparent),radial-gradient(38% 40% at 0 74%,rgba(150,30,130,.5),transparent)}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,var(--black));pointer-events:none}
+.words{position:relative;z-index:1;margin:0;width:min(600px,74vw,86svh);transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.words img{display:block;width:100%;height:auto}
+.words canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.words.live canvas{opacity:1}.words.live img{opacity:0}
+.intro{position:absolute;z-index:2;left:var(--edge);top:clamp(20px,3.2vw,40px);font-size:var(--t-body);line-height:1.6}
+.home .intro p{max-width:none;text-wrap:nowrap}
+.intro .go{margin-top:2px}
+
+/* switching on: a line of light opens into the picture, once per visit */
+.power{display:none}
+.boot .power{display:block;position:fixed;inset:0;z-index:90;pointer-events:none;background:linear-gradient(var(--black),var(--black)) top/100% 50% no-repeat,linear-gradient(var(--black),var(--black)) bottom/100% 50% no-repeat;animation:open .55s .5s cubic-bezier(.7,0,.2,1) forwards}
+.boot .power::after{content:"";position:absolute;left:50%;top:50%;width:0;height:2px;background:#fff;box-shadow:0 0 24px 4px var(--pink);transform:translate(-50%,-50%);animation:beam .5s cubic-bezier(.2,.8,.2,1) forwards,fade .25s .55s forwards}
+@keyframes beam{to{width:100%}}
+@keyframes fade{to{opacity:0}}
+@keyframes open{to{background-size:100% 0,100% 0;visibility:hidden}}
+
+/* no room beside the menu: the introduction moves under it */
+@media (max-width:1040px){.intro{top:92px}}
+@media (max-width:760px){
+  .intro{top:84px;right:var(--edge)}
+  .home .intro p{text-wrap:pretty}
+  .words{width:min(84vw,460px)}
+}

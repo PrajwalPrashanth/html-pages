@@ -47,9 +47,10 @@
 
   /* lit squares, 60 px, like tiles on a dance floor; a few change every so often */
   $('.band').forEach(function(b){
+    var title=b.querySelector('.script'); /* no square behind the title */
     var c=document.createElement('canvas'),x=c.getContext('2d'),cell=60,cols,cells,timer;b.prepend(c);c.setAttribute('aria-hidden','true');
     function size(){var w=b.clientWidth,h=b.clientHeight;cell=h/2;c.width=w;c.height=h;cols=Math.ceil(w/cell/2)*2+2;cells=[];for(var i=0;i<cols*2;i++)cells.push(Math.random()<.24?.12+Math.random()*.3:0);draw()}
-    function draw(){x.clearRect(0,0,c.width,c.height);var off=(c.width-cols*cell)/2;cells.forEach(function(a,i){if(a){x.fillStyle='rgba('+(i%5?'255,77,190':'94,74,255')+','+a+')';x.fillRect(off+(i%cols)*cell,(i/cols|0)*cell,cell,cell)}})}
+    function draw(){x.clearRect(0,0,c.width,c.height);var off=(c.width-cols*cell)/2,box=b.getBoundingClientRect(),r=title&&title.getBoundingClientRect(),k=c.width/box.width;cells.forEach(function(a,i){if(a){var l=off+(i%cols)*cell,y=(i/cols|0)*cell;if(r&&l<(r.right-box.left+14)*k&&l+cell>(r.left-box.left-14)*k&&y<(r.bottom-box.top)*k&&y+cell>(r.top-box.top)*k)return;x.fillStyle='rgba('+(i%5?'255,77,190':'94,74,255')+','+a+')';x.fillRect(off+(i%cols)*cell,(i/cols|0)*cell,cell,cell)}})}
     size();addEventListener('resize',size);
     if(!still&&'IntersectionObserver' in window) new IntersectionObserver(function(es){clearInterval(timer);if(es[0].isIntersecting)timer=setInterval(function(){for(var n=0;n<3;n++){var i=Math.random()*cells.length|0;cells[i]=cells[i]?0:.12+Math.random()*.3}draw()},420)}).observe(b);
   });

@@ -1,4 +1,4 @@
-/* Amita's Songbook: tokens, type, the screen, and the controls every page shares */
+/* Words by Amita: tokens, type, the screen, and the controls every page shares */
 @font-face{font-family:"DM Mono";font-weight:400;font-display:swap;src:url(../fonts/dmmono-400-latin.woff2) format("woff2")}
 @font-face{font-family:"DM Mono";font-weight:500;font-display:swap;src:url(../fonts/dmmono-500-latin.woff2) format("woff2")}
 @font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(../fonts/baloo2-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
@@ -11,6 +11,11 @@
   --line:rgba(246,238,250,.13); --cell:60px;
   --mono:"DM Mono","Baloo 2",ui-monospace,Menlo,monospace; --lyric:"Baloo 2","Arial Rounded MT Bold",sans-serif; --script:Yellowtail,"Brush Script MT",cursive;
   --edge:clamp(16px,3vw,44px);
+  /* the only text sizes: label, body, lead, heading, quote, second number, main number. Titles use .script */
+  --t-label:.8125rem; --t-body:.9375rem; --t-lead:1.125rem; --t-head:1.5rem; --t-quote:clamp(1.5rem,2.6vw,2.25rem); --t-num2:clamp(2.75rem,4.2vw,3.75rem); --t-num:clamp(3.75rem,6.6vw,6rem);
+  /* the only gaps: inside a group, between groups, title to content, item to item, section to section */
+  --s1:8px; --s2:16px; --s3:28px; --s4:48px; --s5:clamp(48px,5.6vw,80px); --s6:clamp(96px,11vw,160px); --s7:clamp(136px,16vw,232px);
+  --page:1120px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -27,15 +32,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .skip:focus{top:16px}
 
 /* section titles: amber script, lit from inside */
-.script{font:400 clamp(3rem,6.4vw,5.4rem)/1 var(--script);color:var(--amber);background:linear-gradient(180deg,#FFE9A8 12%,#FFB648 48%,#F26A1B 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7A2A06) drop-shadow(0 0 18px rgba(255,120,20,.45));padding:.06em .14em .12em 0;transform:rotate(-4deg);transform-origin:0 100%;width:max-content;max-width:100%}
-.code{color:var(--pink);font-size:.875rem}
-.name{font-weight:400;font-size:1.0625rem;line-height:1.4;letter-spacing:.2em;text-transform:uppercase}
+.script{font:400 clamp(2.5rem,4.2vw,3.75rem)/1 var(--script);color:var(--amber);background:linear-gradient(180deg,#FFE9A8 12%,#FFB648 48%,#F26A1B 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7A2A06) drop-shadow(0 0 18px rgba(255,120,20,.45));padding:.06em .14em .12em 0;transform:rotate(-4deg);transform-origin:0 100%;width:max-content;max-width:100%}
+.code{color:var(--pink);font-size:var(--t-label)}
+.name{font-weight:400;font-size:var(--t-body);line-height:1.4;letter-spacing:.2em;text-transform:uppercase}
 .dim{color:var(--dim)}
 .go{display:inline-flex;align-items:center;gap:.6em;min-height:44px;color:var(--amber);text-decoration:none}
 .go:hover,.in:hover{color:var(--pink)}
 .in{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:.25em;padding-block:.7em}
 .oval{display:inline-grid;place-items:center;min-height:44px;padding:0 1.5em;border:1px solid currentColor;border-radius:50%;text-decoration:none;text-transform:uppercase;font-size:.8125rem;line-height:1;letter-spacing:.02em;background:rgba(5,2,7,.78);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
-.oval:hover,.oval[aria-pressed="true"],.oval[aria-current="page"]{background:var(--pink);border-color:var(--pink);color:var(--black)}
+.oval[aria-pressed="true"],.oval[aria-current="page"],.oval:active{background:var(--pink);border-color:var(--pink);color:var(--black)}
+@media (hover:hover){.oval:hover{background:var(--pink);border-color:var(--pink);color:var(--black)}} /* touch screens keep hover after a tap */
 
 /* corners of the screen */
 .hud{position:fixed;z-index:40;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
@@ -55,7 +61,8 @@ html:not(.js) :is(.sound,[data-copy]){display:none}
 @media (max-width:640px){
   .hud nav{gap:5px}
   .hud .oval{padding:0 1em;font-size:.75rem;background:rgba(5,2,7,.88)}
-  .hud .oval[aria-pressed="true"],.hud .oval[aria-current="page"]{background:var(--pink)}
+  .hud .oval[aria-pressed="true"],.hud .oval[aria-current="page"],.hud .oval:active{background:var(--pink)}
+  @media (hover:hover){.hud .oval:hover{background:var(--pink)}}
   .hud-top{background:linear-gradient(rgba(5,2,7,.92) 55%,transparent)}
 }
 

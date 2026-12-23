@@ -1,4 +1,4 @@
-/* Reading pages: the page menu, videos that play only in view, lyrics that get sung */
+/* Reading pages: the page menu, videos that play only in view, lines that light up word by word */
 (function(){
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches,io='IntersectionObserver' in window;
   var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -37,7 +37,7 @@
     });
   }
 
-  /* a line is sung once, word by word, when it comes into view; with sound on, each word has a note */
+  /* a line lights up once, word by word, when it comes into view; with sound on, each word has a note */
   if(!still&&io){
     var sing=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;
@@ -47,7 +47,7 @@
     $('.sung').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('unsung');sing.observe(el)}});
   }
 
-  /* carousels that scroll on a phone can be reached with the keyboard */
-  function reach(){$('.deck-in').forEach(function(d){if(d.scrollWidth>d.clientWidth+2)d.tabIndex=0;else d.removeAttribute('tabindex')})}
+  /* carousels and rows of phones that scroll on a small screen can be reached with the keyboard */
+  function reach(){$('.deck-in,.strip').forEach(function(d){if(d.scrollWidth>d.clientWidth+2)d.tabIndex=0;else d.removeAttribute('tabindex')})}
   reach();addEventListener('resize',reach);addEventListener('load',reach);
 })();
