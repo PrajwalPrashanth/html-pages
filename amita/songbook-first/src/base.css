@@ -1,0 +1,78 @@
+/* Amita's Songbook: tokens, type, the screen, and the controls every page shares */
+@font-face{font-family:"DM Mono";font-weight:400;font-display:swap;src:url(../fonts/dmmono-400-latin.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:500;font-display:swap;src:url(../fonts/dmmono-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(../fonts/baloo2-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(../fonts/baloo2-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:"Baloo 2";font-weight:600 800;font-display:swap;src:url(../fonts/baloo2-devanagari.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Yellowtail;font-display:swap;src:url(../fonts/yellowtail-latin.woff2) format("woff2")}
+
+:root{
+  --black:#050207; --ink:#F6EEFA; --dim:#A294AB; --pink:#FF4DBE; --amber:#FFB648; --cobalt:#4A3DFF; --cream:#FFF1CF;
+  --line:rgba(246,238,250,.13); --cell:60px;
+  --mono:"DM Mono","Baloo 2",ui-monospace,Menlo,monospace; --lyric:"Baloo 2","Arial Rounded MT Bold",sans-serif; --script:Yellowtail,"Brush Script MT",cursive;
+  --edge:clamp(16px,3vw,44px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--black);scroll-behavior:smooth;scroll-padding:84px 0 96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--ink);font:400 .9375rem/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd,ol,ul{margin:0}
+ol,ul{padding:0;list-style:none}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;z-index:80;left:16px;top:-60px;padding:12px 18px;background:var(--pink);color:var(--black)}
+.skip:focus{top:16px}
+
+/* section titles: amber script, lit from inside */
+.script{font:400 clamp(3rem,6.4vw,5.4rem)/1 var(--script);color:var(--amber);background:linear-gradient(180deg,#FFE9A8 12%,#FFB648 48%,#F26A1B 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #7A2A06) drop-shadow(0 0 18px rgba(255,120,20,.45));padding:.06em .14em .12em 0;transform:rotate(-4deg);transform-origin:0 100%;width:max-content;max-width:100%}
+.code{color:var(--pink);font-size:.875rem}
+.name{font-weight:400;font-size:1.0625rem;line-height:1.4;letter-spacing:.2em;text-transform:uppercase}
+.dim{color:var(--dim)}
+.go{display:inline-flex;align-items:center;gap:.6em;min-height:44px;color:var(--amber);text-decoration:none}
+.go:hover,.in:hover{color:var(--pink)}
+.in{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:.25em;padding-block:.7em}
+.oval{display:inline-grid;place-items:center;min-height:44px;padding:0 1.5em;border:1px solid currentColor;border-radius:50%;text-decoration:none;text-transform:uppercase;font-size:.8125rem;line-height:1;letter-spacing:.02em;background:rgba(5,2,7,.78);white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.oval:hover,.oval[aria-pressed="true"],.oval[aria-current="page"]{background:var(--pink);border-color:var(--pink);color:var(--black)}
+
+/* corners of the screen */
+.hud{position:fixed;z-index:40;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between}
+.hud>*{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(12px,2.4vw,28px) var(--edge)}
+.hud a,.hud button{pointer-events:auto}
+.hud-top{justify-content:flex-end!important}
+.hud-top .home{margin-right:auto;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hud-top .home:hover{color:var(--pink)}
+.hud nav{display:flex;gap:8px}
+.at-end .hud-low{visibility:hidden;opacity:0}
+.hud-low{transition:opacity .25s,visibility .25s}
+.hud-low .mail{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hud-low .mail:hover{color:var(--pink)}
+.sound span{text-decoration:line-through}
+html:not(.js) :is(.sound,[data-copy]){display:none}
+.sound[aria-pressed="true"] span{text-decoration:none}
+@media (max-width:640px){
+  .hud nav{gap:5px}
+  .hud .oval{padding:0 1em;font-size:.75rem;background:rgba(5,2,7,.88)}
+  .hud .oval[aria-pressed="true"],.hud .oval[aria-current="page"]{background:var(--pink)}
+  .hud-top{background:linear-gradient(rgba(5,2,7,.92) 55%,transparent)}
+}
+
+/* the glass: scan lines, then darker corners. Drawn over everything, clicks pass through */
+.glass{position:fixed;inset:0;z-index:60;pointer-events:none;background:
+  repeating-linear-gradient(180deg,rgba(0,0,0,.11) 0 1px,transparent 1px 3px),
+  radial-gradient(120% 120% at 50% 50%,transparent 62%,rgba(0,0,0,.35) 100%)}
+
+/* a band of lit squares behind section titles */
+.band{position:relative;height:calc(var(--cell) * 2);border-block:1px solid var(--line);background-position:50% 0}
+.band canvas{position:absolute;inset:0;width:100%;height:100%}
+.band .script{position:absolute;bottom:calc(var(--cell) * .3)}
+
+/* pictures: clean, with halftone dots while the pointer is on them */
+.dots{position:relative;display:block;overflow:hidden}
+.dots::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 34%,rgba(5,2,7,.62) 60%) 0 0/5px 5px;opacity:0;transition:opacity .25s}
+@media (hover:hover){a:hover .dots::after{opacity:.6}}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{.glass,.hud{display:none}}
